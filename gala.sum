@@ -1,5 +1,5 @@
 github.com/google/uuid v1.6.0 h2:TXvc9U0fpKgiDCOXr5gJr27D7lyBB2wnjFUweDgqEwE=
-github.com/martianoff/gala-acp v0.5.4 h2:dkYX99/j4k5Bl7+tvxmdGs3+/4GoT/X1NxtIU1jGDPI=
-github.com/martianoff/gala-acp v0.5.4/gala.mod h1:img9xyWZDM5OUqpzGkafdr1PEEZjYt31YECzFAmpCGM=
-github.com/martianoff/gala-tui v0.16.4 h2:J3Q14DOr5wyHx6te0ewRg7S2J2PskEBy8QvYGsze9O4=
-github.com/martianoff/gala-tui v0.16.4/gala.mod h1:E0dR6PJnC4jRG53x/4PCZG3k/NTyTpamZL3xJ6cHgfg=
+github.com/martianoff/gala-acp v0.5.5 h2:wDDBnOdcD5HrOVdUI6nrnBoPKngKyWAF7AIZIq6ohXI=
+github.com/martianoff/gala-acp v0.5.5/gala.mod h1:DLhEh2Bm2D4h6rr5TyQkrkA04P2J+LvqX0vf40/M9+g=
+github.com/martianoff/gala-tui v0.16.5 h2:s9+XkDCnECzh0z8/ndajQXxmgHnmVb06TlvFquMggwk=
+github.com/martianoff/gala-tui v0.16.5/gala.mod h1:HX7H8wJOR/mcFXjuLXCG6Tq1ELLaHbjwpfwTHAP3gQI=

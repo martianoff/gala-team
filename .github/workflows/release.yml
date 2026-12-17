@@ -56,10 +56,18 @@ jobs:
         # `go build`; swap lets it spill instead of OOM-kill. macOS /
         # Windows runners have different memory profiles and don't
         # support this action, so skip there.
+        # Some ubuntu-latest images now swap to /dev/zram0, which
+        # pierotofy/set-swap-space removes and then cannot recreate
+        # ("fallocate: No space left on device"). Add a swap file on the
+        # runner's spare disk next to whatever swap the image has.
         if: matrix.runner == 'ubuntu-latest'
-        uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c
-        with:
-          swap-size-gb: 10
+        shell: bash
+        run: |
+          sudo fallocate -l 10G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
 
       - uses: actions/setup-go@v5
         with:

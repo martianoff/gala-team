@@ -22,9 +22,17 @@ jobs:
         # gala_team's 100+ files into one Go binary; the resulting
         # `go build` exceeds the 16-GB Linux runner. Swap lets it
         # spill instead of getting OOM-killed.
-        uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c
-        with:
-          swap-size-gb: 10
+        #
+        # Some ubuntu-latest images now swap to /dev/zram0, which
+        # pierotofy/set-swap-space removes and then cannot recreate
+        # ("fallocate: No space left on device"). Add a swap file on the
+        # runner's spare disk next to whatever swap the image has.
+        run: |
+          sudo fallocate -l 10G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
 
       - uses: actions/setup-go@v5
         with:
